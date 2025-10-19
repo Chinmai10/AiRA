@@ -52,10 +52,6 @@ cp env.example .env
 # Development
 docker-compose up --build
 
-# Production
-docker-compose -f docker-compose.prod.yml up -d --build
-```
-
 ### Manual Deployment
 
 1. **Install dependencies:**
