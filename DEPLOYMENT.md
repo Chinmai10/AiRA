@@ -72,7 +72,7 @@ python scripts/init_faiss.py
 4. **Start services:**
 ```bash
 # Start API server
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 # Start worker (in separate terminal)
 celery -A app.worker worker --loglevel=info
@@ -128,28 +128,6 @@ celery -A app.worker flower
 - [ ] Regular security updates
 - [ ] Database access controls
 
-#### Network Security
-- Use private networks for database/Redis
-- Implement firewall rules
-- Use SSL/TLS for all connections
-- Regular security audits
-
-### Backup and Recovery
-
-#### Database Backup
-```bash
-# Create backup
-pg_dump rag_engine > backup_$(date +%Y%m%d_%H%M%S).sql
-
-# Restore backup
-psql rag_engine < backup_file.sql
-```
-
-#### Vector Store Backup
-```bash
-# Backup FAISS index
-cp -r ./data/faiss_index ./backups/faiss_index_$(date +%Y%m%d_%H%M%S)
-```
 
 ### Performance Tuning
 

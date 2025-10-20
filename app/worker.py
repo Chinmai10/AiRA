@@ -62,7 +62,3 @@ class TaskStatus:
 def create_task_id() -> str:
     """Create a unique task ID."""
     return str(uuid.uuid4())
-
-
-# Import tasks after Celery app is configured
-from app.tasks import process_url_task, generate_embeddings_task

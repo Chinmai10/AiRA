@@ -4,8 +4,9 @@ from fastapi import APIRouter, HTTPException
 import structlog
 from datetime import datetime
 from typing import Dict, Any
+from sqlalchemy import text
 
-from app.database import test_connections, get_redis
+from app.database import engine, get_redis
 from app.vector_store import vector_store
 from app.config import settings
 
@@ -19,23 +20,31 @@ async def health_check():
     """Comprehensive health check."""
     try:
         # Test database connection
-        db_status = "connected" if test_connections() else "disconnected"
+        db_status = "disconnected"
+        try:
+            with engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
+                db_status = "connected"
+        except Exception as e:
+            logger.error("Database connection failed", error=str(e))
         
         # Test Redis connection
+        redis_status = "disconnected"
         try:
             redis_client = get_redis()
             redis_client.ping()
             redis_status = "connected"
-        except Exception:
-            redis_status = "disconnected"
+        except Exception as e:
+            logger.error("Redis connection failed", error=str(e))
         
         # Test vector store
+        vector_status = "disconnected"
+        vector_count = 0
         try:
             vector_count = vector_store.get_vector_count()
             vector_status = "connected"
-        except Exception:
-            vector_status = "disconnected"
-            vector_count = 0
+        except Exception as e:
+            logger.error("Vector store connection failed", error=str(e))
         
         # Determine overall status
         overall_status = "healthy"
@@ -64,7 +73,13 @@ async def readiness_check():
     """Readiness check for Kubernetes."""
     try:
         # Check if all services are ready
-        db_ready = test_connections()
+        db_ready = False
+        try:
+            with engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
+                db_ready = True
+        except Exception:
+            pass
         
         redis_ready = False
         try:
