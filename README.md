@@ -314,15 +314,6 @@ docker-compose up postgres redis
 docker-compose up api
 docker-compose up worker
 ```
-
-## Demo Video
-
-[Demo Video Link - 8 minutes]
-- URL ingestion workflow
-- Background processing demonstration
-- Query API usage
-- System monitoring and health checks
-
 ## Performance Considerations
 
 ### Scalability
@@ -351,10 +342,3 @@ docker-compose up worker
 - **Authentication**: Optional JWT-based authentication
 - **Data Privacy**: Secure handling of user queries and content
 
-## Future Enhancements
-
-1. **Multi-language Support**: Support for multiple languages
-2. **Real-time Updates**: WebSocket support for real-time updates
-3. **Advanced RAG**: Hybrid search with keyword and semantic search
-4. **User Management**: User authentication and personal knowledge bases
-5. **Analytics Dashboard**: Web-based monitoring and analytics interface
